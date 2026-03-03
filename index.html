@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Personal Website — Ashley</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+ <!-- Importazioni bootstrap e font-->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/>
+
+  <!-- stili CSS -->
+  <style>
+    :root {
+      --bg:      #fff5f5;
+      --surface: #fde8e8;
+      --card:    #fddede;
+      --accent:  #f4728a;
+      --accent2: #f4a25a;
+      --dark:    #1c1010;
+      --muted:   #b07070;
+      --border:  rgba(244,114,138,.18);
+      --radius:  20px;
+      --font-h:  'Cormorant Garamond', serif;
+      --font-b:  'DM Sans', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--dark); font-family: var(--font-b); font-size: 1rem; line-height: 1.6; }
+
+   
+    .navbar {
+      background: rgba(255,245,245,.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 0;
+    }
+    .navbar-brand { font-family: var(--font-b); font-weight: 300; font-size: 1rem; letter-spacing: .12em; text-transform: uppercase; color: var(--dark) !important; }
+    .navbar-brand strong { font-weight: 500; }
+    .nav-link { font-size: .78rem; font-weight: 400; letter-spacing: .1em; text-transform: uppercase; color: var(--muted) !important; transition: color .2s; padding: .3rem .9rem !important; }
+    .nav-link:hover, .nav-link.active { color: var(--dark) !important; }
+    .navbar-toggler { border: none; }
+    .navbar-toggler:focus { box-shadow: none; }
+
+   
+    #hero { padding: 2.5rem 0 3rem; }
+    .bento { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+
+    .bento-card { background: var(--card); border-radius: var(--radius); overflow: hidden; position: relative; }
+
+    .card-headline {
+      grid-column: 1/2; grid-row: 1/2;
+      padding: 2.5rem 2rem;
+      background: var(--surface);
+      min-height: 280px;
+      display: flex; flex-direction: column; justify-content: flex-end;
+    }
+    .card-headline .deco { position: absolute; top: 1.5rem; right: 1.5rem; width: 52px; height: 52px; opacity: .45; }
+    .card-headline h1 { font-family: var(--font-h); font-size: clamp(1.6rem, 2.5vw, 2.1rem); font-weight: 600; line-height: 1.15; }
+    .card-headline h1 em { font-style: italic; font-weight: 400; }
+
+    .card-photo { grid-column: 2/3; grid-row: 1/2; min-height: 280px; }
+    .card-photo .placeholder-photo {
+      width: 100%; height: 100%; min-height: 280px;
+      background: linear-gradient(160deg, #f7c5cc 0%, #f4a07a 100%);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,.7); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase;
+    }
+
+    .card-projects {
+      grid-column: 3/4; grid-row: 1/3;
+      padding: 1.8rem 1.6rem;
+      background: var(--surface);
+      display: flex; flex-direction: column;
+    }
+    .card-projects .proj-title { font-size: .72rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 1rem; }
+    .proj-featured { border-radius: 14px; overflow: hidden; }
+    .feat-placeholder { width: 100%; aspect-ratio: 16/9; background: linear-gradient(135deg, #f7c5cc 0%, #f4a07a 60%, #f4728a 100%); display: block; }
+    .proj-item { display: flex; justify-content: space-between; align-items: center; padding: .9rem 0; border-bottom: 1px solid var(--border); cursor: pointer; transition: color .2s; }
+    .proj-item:last-of-type { border-bottom: none; }
+    .proj-item:hover { color: var(--accent); }
+    .proj-item span { font-family: var(--font-h); font-size: 1.2rem; font-weight: 600; }
+    .proj-item i { font-size: .85rem; color: var(--muted); }
+
+    .card-bio {
+      grid-column: 1/2; grid-row: 2/3;
+      padding: 1.75rem;
+      background: var(--surface);
+    }
+    .card-bio .bio-icon { font-size: 1.3rem; color: var(--accent); margin-bottom: 1rem; opacity: .7; }
+    .card-bio p { font-size: .88rem; color: var(--muted); line-height: 1.75; }
+
+    .card-cta {
+      grid-column: 2/3; grid-row: 2/3;
+      background: linear-gradient(140deg, #f4728a 0%, #f4a25a 100%);
+      padding: 1.75rem;
+      display: flex; flex-direction: column; justify-content: space-between;
+      cursor: pointer; transition: opacity .2s;
+    }
+    .card-cta:hover { opacity: .9; }
+    .card-cta .cta-question { font-size: .78rem; color: rgba(255,255,255,.75); }
+    .card-cta .arrow { width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.25); display: flex; align-items: center; justify-content: center; color: #fff; align-self: flex-end; }
+    .card-cta h3 { font-family: var(--font-h); font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 600; color: #fff; line-height: 1.1; }
+
+    
+    .social-bar { display: flex; align-items: center; justify-content: center; gap: 2.5rem; padding: .9rem 1.6rem; background: var(--card); border-radius: var(--radius); margin-top: 14px; }
+    .social-bar a { font-size: .72rem; letter-spacing: .13em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color .2s; }
+    .social-bar a:hover { color: var(--accent); }
+
+   
+    .btn-pink { background: linear-gradient(90deg, var(--accent) 0%, var(--accent2) 100%); color: #fff; border: none; border-radius: 100px; font-family: var(--font-b); font-weight: 500; font-size: .88rem; padding: .78rem 2rem; transition: opacity .2s, transform .2s; }
+    .btn-pink:hover { opacity: .88; transform: translateY(-2px); color: #fff; }
+
+   
+    #servizi { padding: 5rem 0; }
+    .section-label { font-size: .72rem; letter-spacing: .15em; text-transform: uppercase; color: var(--accent); margin-bottom: .5rem; }
+    .section-title { font-family: var(--font-h); font-size: clamp(2rem, 4vw, 3rem); font-weight: 600; letter-spacing: -.01em; margin-bottom: 2.5rem; }
+    .service-card { background: var(--surface); border-radius: var(--radius); padding: 2rem 1.75rem; height: 100%; border: 1px solid var(--border); transition: transform .25s, border-color .25s; }
+    .service-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .service-card .svc-icon { font-size: 1.4rem; color: var(--accent); margin-bottom: 1rem; }
+    .service-card h4 { font-family: var(--font-h); font-size: 1.3rem; font-weight: 600; margin-bottom: .5rem; }
+    .service-card p { font-size: .9rem; color: var(--muted); line-height: 1.7; }
+
+   
+    #contatti { padding: 5rem 0; background: var(--surface); }
+    .form-control, .form-control:focus { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; color: var(--dark); font-family: var(--font-b); font-size: .92rem; padding: .8rem 1rem; box-shadow: none; transition: border-color .2s; }
+    .form-control::placeholder { color: var(--muted); }
+    .form-control:focus { border-color: var(--accent); background: var(--bg); color: var(--dark); }
+    textarea.form-control { resize: none; min-height: 140px; }
+    .form-label { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: .4rem; }
+
+  
+    footer { border-top: 1px solid var(--border); padding: 1.5rem 0; background: var(--bg); }
+    footer p { font-size: .78rem; color: var(--muted); margin: 0; }
+
+ 
+    .fade-up { opacity: 0; transform: translateY(22px); transition: opacity .55s ease, transform .55s ease; }
+    .fade-up.visible { opacity: 1; transform: none; }
+    .d1 { transition-delay: .1s; } .d2 { transition-delay: .2s; } .d3 { transition-delay: .3s; }
+
+
+    @media (max-width: 768px) {
+      .bento { grid-template-columns: 1fr 1fr; }
+      .card-headline { grid-column: 1/2; grid-row: 1/2; min-height: 220px; }
+      .card-photo    { grid-column: 2/3; grid-row: 1/2; min-height: 220px; }
+      .card-projects { grid-column: 1/3; grid-row: 2/3; }
+      .card-bio      { grid-column: 1/2; grid-row: 3/4; }
+      .card-cta      { grid-column: 2/3; grid-row: 3/4; }
+    }
+    @media (max-width: 480px) {
+      .bento { grid-template-columns: 1fr; }
+      .card-headline, .card-photo, .card-projects, .card-bio, .card-cta { grid-column: 1/2; grid-row: auto; }
+    }
+  </style>
+</head>
+<body>
+
+
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="#">Brand <strong>Non ho abbastanza fantasia</strong></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+      <i class="bi bi-list" style="font-size:1.4rem;color:var(--dark)"></i>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="nav">
+      <ul class="navbar-nav gap-1">
+        <li><a class="nav-link active" href="#hero">Home</a></li>
+        <li><a class="nav-link" href="#servizi">Blog</a></li>
+        <li><a class="nav-link" href="#contatti">Chi sono</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+<section id="hero">
+  <div class="container fade-up">
+    <div class="bento">
+
+    
+      <div class="bento-card card-headline">
+        <svg class="deco" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="26" cy="16" rx="4" ry="10" stroke="#f4728a" stroke-width="1"/>
+          <ellipse cx="26" cy="16" rx="4" ry="10" stroke="#f4728a" stroke-width="1" transform="rotate(45 26 26)"/>
+          <ellipse cx="26" cy="16" rx="4" ry="10" stroke="#f4728a" stroke-width="1" transform="rotate(90 26 26)"/>
+          <ellipse cx="26" cy="16" rx="4" ry="10" stroke="#f4728a" stroke-width="1" transform="rotate(135 26 26)"/>
+          <circle cx="26" cy="26" r="4" fill="#f4728a" opacity=".5"/>
+        </svg>
+        <h1>Sono una <em>studentessa</em><br/>molto pigra e non so cosa scrivere.</h1>
+        <p style="font-size:.82rem;color:var(--muted);margin-top:.5rem;">Come il mio gatto :) </p>
+        <div class="d-flex flex-wrap gap-2 mt-3">
+          <a href="#contatti" class="btn btn-pink btn-sm">Prenota una call</a>
+          <a href="#servizi" class="btn btn-sm" style="border:1px solid var(--border);border-radius:100px;color:var(--dark);font-size:.82rem;padding:.45rem 1.1rem;">Portfolio →</a>
+        </div>
+      </div>
+
+  <div class="bento-card card-photo">
+    <img src="assets/frida.png" style="width:100%;height:100%;object-fit:cover">
+  </div>
+
+    
+      <div class="bento-card card-projects">
+        <p class="proj-title">Progetti recenti</p>
+        <div class="proj-featured"><div class="feat-placeholder"></div></div>
+        <div class="proj-item mt-2"><span>Progetto 1 ancora in lavorazione </span><i class="bi bi-arrow-up-right"></i></div>
+        <div class="proj-item"><span>Progetto 2 anche </span><i class="bi bi-arrow-up-right"></i></div>
+        <div class="proj-item"><span>Progetto 3 inesistente </span><i class="bi bi-arrow-up-right"></i></div>
+        <div class="proj-item"><span>Progetto 4 non l'ho nemmeno pensato </span><i class="bi bi-arrow-up-right"></i></div>
+      </div>
+
+      
+      <div class="bento-card card-bio">
+        <div class="bio-icon"><i class="bi bi-stars"></i></div>
+        <p>Sono una studentessa di cybersecurity con pochissima fantasia quindi ora ci butto un Lorem Ipsum. 
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus efficitur mi ac enim venenatis, 
+      vitae faucibus risus tempus. Sed semper ipsum vel dui convallis congue. Ut hendrerit non enim a elementum. 
+      Fusce ac efficitur lorem. Nulla fringilla, metus nec rutrum blandit, tortor tellus aliquet libero, non placerat ipsum mauris eget nulla. 
+      Etiam luctus finibus mollis. Integer quis lorem nec lorem vestibulum vulputate a quis nibh. Aliquam auctor finibus lorem sit amet congue.  </p>
+      </div>
+
+      
+      <div class="bento-card card-cta" onclick="document.getElementById('contatti').scrollIntoView({behavior:'smooth'})">
+        <div class="d-flex justify-content-between align-items-start">
+          <p class="cta-question">Hai delle domande? Sicuramente non sapro risponderti! </p>
+          <div class="arrow"><i class="bi bi-arrow-up-right"></i></div>
+        </div>
+        <h3>Contattami</h3>
+      </div>
+
+    </div>
+
+    
+    <div class="social-bar">
+      <a href="#">Instagram</a>
+      <a href="#">Twitter</a>
+      <a href="#">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+
+<section id="servizi">
+  <div class="container">
+    <p class="section-label fade-up">Cosa faccio</p>
+    <h2 class="section-title fade-up d1">I miei servizi</h2>
+    <div class="row g-3">
+      <div class="col-md-4 fade-up d1">
+        <div class="service-card">
+          <div class="svc-icon"><i class="bi bi-palette2"></i></div>
+          <h4>Servizio 1</h4>
+          <p>Aliquam auctor finibus lorem sit amet congue</p>
+        </div>
+      </div>
+      <div class="col-md-4 fade-up d2">
+        <div class="service-card">
+          <div class="svc-icon"><i class="bi bi-server"></i></div>
+          <h4>Servizio 2</h4>
+          <p>Vestibulum cursus, mi id elementum laoreet, nulla massa egestas ligula, non tincidunt nunc lectus eget felis.</p>
+        </div>
+      </div>
+      <div class="col-md-4 fade-up d3">
+        <div class="service-card">
+          <div class="svc-icon"><i class="bi bi-code-slash"></i></div>
+          <h4>Servizio 3</h4>
+          <p>Duis volutpat neque felis, sit amet consequat est volutpat vel.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="contatti">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-6 fade-up">
+        <p class="section-label">Parliamo! (anche se non te lo consiglio) </p>
+        <h2 class="section-title">Contattami  </h2>
+        <div class="mb-3">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-control" placeholder="la tua@email.com"/>
+        </div>
+        <div class="mb-4">
+          <label class="form-label">Messaggio</label>
+          <textarea class="form-control" placeholder="Hey! sono interessato/a..."></textarea>
+        </div>
+        <button class="btn btn-pink w-100">Invia messaggio &nbsp;→</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<footer>
+  <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <p>© 2026 Brand Name. Tutti i diritti riservati.</p>
+    <p>Made with <span style="color:var(--accent)">♥</span></p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script> <!--carica il JavaScript di Bootstrap. Serve per far funzionare il menu hamburger su mobile-->
+<script> 
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+</script> <!-- è un "osservatore" che controlla quali elementi sono visibili nello schermo mentre scorri. -->
+
+<div id="cookieBanner" style="
+  position: fixed;
+  right: 28px;
+  bottom: 24px;
+  width: min(480px, calc(100vw - 56px));
+  background: rgba(253, 232, 232, 0.97);
+  color: #1c1010;
+  border-radius: 20px;
+  padding: 22px 24px;
+  box-shadow: 0 18px 60px rgba(244,114,138,0.2);
+  z-index: 99999;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-family: 'DM Sans', sans-serif;
+  border: 1px solid rgba(244,114,138,.18);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+">
+  <div style="font-size: 17px; font-weight: 600; font-family: 'Cormorant Garamond', serif; margin-bottom: 10px;">
+    Questo sito usa i cookie 🍪
+  </div>
+  <div style="font-size: 13px; line-height: 1.6; color: #b07070; margin-bottom: 10px;">
+    Usiamo i cookie per ricordare le tue preferenze e capire come interagisci con il sito.
+  </div>
+  <div style="font-size: 13px; margin-bottom: 18px; color: #b07070;">
+    Per i dettagli leggi la nostra
+    <a href="#" style="color: #f4728a; text-decoration: underline;">Privacy Policy</a>.
+  </div>
+  <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+    <button onclick="closeBanner()" style="
+      padding: 9px 20px; border-radius: 999px; border: none;
+      background: linear-gradient(90deg, #f4728a, #f4a25a);
+      color: #fff; font-size: 13px; font-family: 'DM Sans', sans-serif;
+      cursor: pointer; font-weight: 500;
+    ">Accetta tutti</button>
+    <button onclick="closeBanner()" style="
+      padding: 9px 20px; border-radius: 999px;
+      border: 1px solid rgba(244,114,138,.35);
+      background: transparent; color: #1c1010;
+      font-size: 13px; font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+    ">Rifiuta tutti</button>
+    <button onclick="closeBanner()" style="
+      padding: 9px 20px; border-radius: 999px;
+      border: 1px solid rgba(244,114,138,.35);
+      background: transparent; color: #1c1010;
+      font-size: 13px; font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+    ">Preferenze</button>
+  </div>
+</div>
+
+<script>
+  const banner = document.getElementById("cookieBanner");
+  window.addEventListener("load", () => {
+    setTimeout(() => {
+      banner.style.opacity = "1";
+      banner.style.transform = "translateY(0)";
+    }, 50);
+  });
+  function closeBanner() {
+    banner.style.opacity = "0";
+    banner.style.transform = "translateY(20px)";
+    setTimeout(() => { banner.style.display = "none"; }, 350);
+  }
+</script>
+</body>
+</html>
